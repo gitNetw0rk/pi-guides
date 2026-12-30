@@ -1,0 +1,15 @@
+# scaffold:begin
+.runtime/
+.scaffold.*/
+mise*.local.toml
+fnox*.local.toml
+.env
+.env.local
+.env.*.local
+*.kdbx
+*.keyx
+.enola/
+# scaffold:end
+
+node_modules/
+/.pi/settings.json

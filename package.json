@@ -1,0 +1,49 @@
+{
+  "name": "@netw0rk/guides",
+  "version": "0.1.0",
+  "description": "Find and preview local Markdown guides in Pi, then use autocomplete to insert file or folder paths into prompts.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "guides",
+    "markdown",
+    "autocomplete",
+    "file-picker",
+    "markdown-preview",
+    "agent-skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gitNetw0rk/pi-guides.git"
+  },
+  "homepage": "https://github.com/gitNetw0rk/pi-guides",
+  "bugs": {
+    "url": "https://github.com/gitNetw0rk/pi-guides/issues"
+  },
+  "files": [
+    "guides",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./guides/index.ts"
+    ]
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@earendil-works/pi-tui": "1.12.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

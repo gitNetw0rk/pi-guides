@@ -1,0 +1,21 @@
+redactions = ["*_PASSWORD", "*_TOKEN", "*_SECRET", "*_PRIVATE_KEY", "FNOX_KEEPASS_PASSWORD"]
+
+[env]
+PROJECT_NAME = "guides"
+
+[tasks.setup]
+description = "Install locked npm dependencies"
+run = "npm ci"
+
+[tasks.check]
+description = "Type-check the extension and tests"
+run = "npm run check"
+
+[tasks.test]
+description = "Run guide and package tests"
+run = "npm test"
+
+[tasks.dev]
+description = "Try the local extension in Pi with sample guides"
+raw = true
+run = "pi --no-extensions --no-session -e ."
