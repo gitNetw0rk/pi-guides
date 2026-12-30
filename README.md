@@ -4,7 +4,7 @@
 
 `on-demand` `general-purpose` `human-controlled` `context-efficient`
 
-Unlike a skill, a guide is a general-purpose Markdown document you choose to reference on demand. It needs no special folder structure or frontmatter. You can preview it locally or insert just its path into a prompt without activating a skill, even if the file is `SKILL.md`. The extension keeps guide listings out of [Pi](https://pi.dev/)’s system prompt, leaving more room for your task.
+A guide is a Markdown document you can preview locally or reference by path in a [Pi](https://pi.dev/) prompt. It needs no special folder structure or frontmatter. The extension keeps guide listings out of Pi’s system prompt.
 
 | At a glance | Guide | Skill    |
 | --- | --- | --- |
@@ -14,6 +14,10 @@ Unlike a skill, a guide is a general-purpose Markdown document you choose to ref
 | System prompt | Guides adds nothing | Pi lists the skill’s name, description and path by default |
 | When explicitly invoked | `@guide:name` inserts **only the file path** into the prompt | `/skill:name` adds **the instructions from `SKILL.md`** to the prompt, excluding frontmatter |
 
+
+## Why guides?
+
+Guides give you a **personal knowledge base for the work you supervise**. Point Pi at your runbooks, checklists and notes once, then use them across projects. When it’s time to decide the next step, search by name, compare descriptions and choose what the agent should read. You don’t have to rely on the agent to notice the right skill or spend context listing every procedure in the system prompt. You can even use an existing `SKILL.md` as a guide without turning the rest of your knowledge base into skills.
 ## Find a guide
 
 Type `@guide:clean` in a prompt to search by name:
