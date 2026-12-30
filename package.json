@@ -1,10 +1,11 @@
 {
-  "name": "@netw0rk/guides",
+  "name": "@jsnetw0rk/guides",
   "version": "0.1.0",
   "description": "Find and preview local Markdown guides in Pi, then use autocomplete to insert file or folder paths into prompts.",
   "type": "module",
   "license": "MIT",
   "keywords": [
+    "pi",
     "pi-package",
     "pi-extension",
     "pi-coding-agent",

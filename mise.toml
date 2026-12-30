@@ -19,3 +19,23 @@ run = "npm test"
 description = "Try the local extension in Pi with sample guides"
 raw = true
 run = "pi --no-extensions --no-session -e ."
+
+[tasks.pack]
+description = "Pack the npm candidate in a temporary directory and print its integrity"
+run = "node scripts/release.mjs pack"
+
+[tasks."publish:dry"]
+description = "Check, test and preview a new or existing npm tarball without uploading"
+depends = ["check", "test"]
+usage = 'arg "[tarball]" help="Absolute .tgz path; omit to pack automatically"'
+run = 'node scripts/release.mjs dry "${usage_tarball:-}"'
+
+[tasks.publish]
+description = "Check, test, preview and confirm public publication to npmjs.org"
+depends = ["check", "test"]
+usage = '''
+arg "[tarball]" help="Absolute .tgz path; omit to pack automatically"
+arg "[integrity]" help="Required sha512-... value when supplying a tarball"
+'''
+raw = true
+run = 'node scripts/release.mjs publish "${usage_tarball:-}" "${usage_integrity:-}"'

@@ -2,7 +2,7 @@
 
 Use this guide to review a change, diagnose missing guides, or prepare a release. For installation and settings, see the [README](../README.md). For setup, fixture commands and the module map, see [Contributing](../CONTRIBUTING.md). Record user-visible changes in the [changelog](../CHANGELOG.md).
 
-**Release status:** `@netw0rk/guides` targets `0.1.0`. A passing checkout does not verify the GitHub download, an npm release or a Pi gallery listing. The [release checklist](#release-checklist) tracks those separately.
+**Release status:** `@jsnetw0rk/guides` targets `0.1.0`. A passing checkout does not verify the GitHub download, an npm release or a Pi gallery listing. The [release checklist](#release-checklist) tracks those separately.
 
 ## What the extension promises
 
@@ -50,7 +50,7 @@ When a guide is missing, open `/guides` first. Check the active layer, root coun
 
 ## Verify a change
 
-Run from the checkout root. The four tasks live in [`mise.toml`](../mise.toml). Setup runs `npm ci`, which replaces local `node_modules`. Use a disposable checkout for a clean verification.
+Run from the checkout root. The tasks live in [`mise.toml`](../mise.toml). Setup runs `npm ci`, which replaces local `node_modules`. Use a disposable checkout for a clean verification.
 
 ```sh
 mise run setup
@@ -88,12 +88,17 @@ Also test a normal `pi --no-session` launch with the extension registered once a
 
 Treat GitHub distribution, npm publication and gallery discovery as separate outcomes. Record the commit SHA, OS, Node and Pi versions, test results, artifact path and integrity, and any skipped checks with reasons. Obtain explicit approval before committing, pushing, tagging, creating a release, publishing or deprecating a version.
 
+### Automated npm workflow
+
+After `mise run setup`, use `mise run publish:dry` for a standalone preview or `mise run publish` for a complete interactive release. Both run the type check and tests, pack a fresh candidate outside the checkout, and preview it with npm. A separate preview is optional: `publish` always previews its own tarball. Review the files, version, registry and access, then type `yes` only with approval. The task rechecks the SHA-512 integrity before uploading the same file. Any other answer cancels.
+
+To reuse a previously reviewed artifact instead of packing a fresh one, follow the explicit-path workflow below.
+
 ### Prepare the candidate
 
 - [ ] Complete the interactive checks, including normal startup with other extensions. Review dependency warnings and document unresolved issues.
 - [ ] Compare [`package.json`](../package.json), the lockfile, changelog, MIT license and README. Verify the name, version, GitHub links, `pi-package` keyword, host peers and `./guides/index.ts` entry. Check that screenshots contain only fixtures. `pi.image` is optional; omit it until a direct public URL works.
-- [ ] **Not implemented:** add `pack`, `publish:dry` and `publish` to root `mise.toml` if proceeding with the planned release workflow. Write the tarball outside the checkout and report its path and integrity. Require an explicit existing tarball for both publish tasks. Never repack or upload during setup, testing or a dry run.
-- [ ] From a clean checkout of the approved commit, repeat setup, check and test. Pack once. Inspect the file list and extract into a fresh directory. From outside the checkout, run `pi --no-extensions --no-session -e /absolute/path/to/package` with synthetic guide roots. Repeat the interactive checks relevant to the artifact.
+- [ ] From a clean checkout of the approved commit, repeat setup, check and test. Run `mise run pack` once. Record the absolute `.tgz` path printed by the task as `TARBALL` and the full `sha512-...` value as `INTEGRITY`. Keep the temporary file outside the checkout until verification is complete. Inspect the file list and extract into a fresh directory. From outside the checkout, run `pi --no-extensions --no-session -e /absolute/path/to/package` with synthetic guide roots. Repeat the interactive checks relevant to the artifact.
 
 ### Verify GitHub distribution
 
@@ -116,11 +121,11 @@ Treat GitHub distribution, npm publication and gallery discovery as separate out
 
 ### Optional npm publication and Pi gallery
 
-- [ ] Confirm `npm whoami --registry=https://registry.npmjs.org/`, scope permissions, 2FA and that `@netw0rk/guides@0.1.0` is unused. If blocked, retain the GitHub instructions and stop.
-- [ ] Dry-run the exact reviewed tarball with `npm publish --dry-run /absolute/path/to/package.tgz --access public --registry=https://registry.npmjs.org/`. Verify name, version, files, registry and public access. Compare integrity with the recorded artifact before proceeding.
-- [ ] Only with explicit npm approval, publish that same tarball without `--dry-run`. A published name/version pair cannot be reused.
-- [ ] Compare `npm view @netw0rk/guides@0.1.0 version dist.integrity --registry=https://registry.npmjs.org/` with the recorded version and integrity. Test `pi --no-extensions --no-session -e npm:@netw0rk/guides@0.1.0` outside the checkout. Then try `pi install --local npm:@netw0rk/guides@0.1.0` in a disposable trusted project and launch normally.
-- [ ] Only after verification, add npm installation instructions to the README and link the package from the GitHub release. Search [Pi packages](https://pi.dev/packages) for `@netw0rk/guides`. Record the listing URL or note that indexing is pending. Do not republish to force indexing.
+- [ ] Confirm `npm whoami --registry=https://registry.npmjs.org/`, scope permissions, 2FA and that `@jsnetw0rk/guides@0.1.0` is unused. If blocked, retain the GitHub instructions and stop.
+- [ ] Dry-run the exact reviewed tarball with `mise run publish:dry "$TARBALL"`. Verify name, version, files, registry and public access. Compare integrity with the recorded artifact before proceeding.
+- [ ] Only with explicit npm approval, run `mise run publish "$TARBALL" "$INTEGRITY"` and confirm. The task checks the package name, version and full integrity before uploading the existing file. With an explicit path neither task repacks. A published name/version pair cannot be reused.
+- [ ] Compare `npm view @jsnetw0rk/guides@0.1.0 version dist.integrity --registry=https://registry.npmjs.org/` with the recorded version and integrity. Test `pi --no-extensions --no-session -e npm:@jsnetw0rk/guides@0.1.0` outside the checkout. Then try `pi install --local npm:@jsnetw0rk/guides@0.1.0` in a disposable trusted project and launch normally.
+- [ ] Only after verification, add npm installation instructions to the README and link the package from the GitHub release. Search [Pi packages](https://pi.dev/packages) for `@jsnetw0rk/guides`. Record the listing URL or note that indexing is pending. Do not republish to force indexing.
 
 ### Upgrades and recovery
 
